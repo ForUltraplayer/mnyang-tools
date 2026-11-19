@@ -30,9 +30,9 @@ const tabs = [
     ))}
   </div>
   <div id="categories" class="cats" role="group" aria-label="카테고리 필터" hidden>
-    {['all', ...CATEGORIES].map((c) => (
+    {['all', 'owned', ...CATEGORIES].map((c) => (
       <button class="cat" type="button" data-category={c} aria-pressed={c === 'all' ? 'true' : 'false'}>
-        {c === 'all' ? '전체' : CATEGORY_LABELS[c as keyof typeof CATEGORY_LABELS]}<span data-count></span>
+        {c === 'all' ? '전체' : c === 'owned' ? 'owned' : CATEGORY_LABELS[c as keyof typeof CATEGORY_LABELS]}<span data-count></span>
       </button>
     ))}
   </div>

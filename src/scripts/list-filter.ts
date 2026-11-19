@@ -5,6 +5,7 @@
  */
 import { CATEGORIES, type Category } from '../lib/categories';
 import { DEVICES, type Device } from '../lib/devices';
+import type { Source } from '../lib/schema';
 import {
   categoriesFor,
   countByCategory,
@@ -33,6 +34,7 @@ const entries = cards.map((el) => {
       .split(' ')
       .filter((d): d is Device => (DEVICES as readonly string[]).includes(d)),
     category: (CATEGORIES as readonly string[]).includes(cat) ? (cat as Category) : undefined,
+    source: el.dataset.source as Source,
   };
   return { el, item };
 });
@@ -66,7 +68,7 @@ function render(): void {
   }
 
   const available = categoriesFor(allItems, device);
-  if (catRow) catRow.hidden = available.length < 2;
+  if (catRow) catRow.hidden = available.length === 0 || (available.length === 1 && available[0] !== 'owned');
   const catCounts = countByCategory(allItems, device, query);
   for (const btn of catButtons) {
     const key = btn.dataset.category as CategoryFilter;

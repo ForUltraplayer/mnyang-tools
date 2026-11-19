@@ -50,15 +50,15 @@ test('dist에 HTML 파일이 하나 이상 있다', () => {
   expect(allHtmlFiles().length).toBeGreaterThan(0);
 });
 
-test('목록 화면에 항목 45개와 탭 개수가 맞게 나온다', () => {
+test('목록 화면에 항목 51개와 탭 개수가 맞게 나온다', () => {
   const root = readDist('index.html');
-  expect(root.querySelectorAll('[data-item]')).toHaveLength(45);
+  expect(root.querySelectorAll('[data-item]')).toHaveLength(51);
   const count = (d: string) => root.querySelector(`button.tab[data-device="${d}"] [data-count]`)!.text.trim();
-  expect([count('all'), count('windows'), count('android'), count('web')]).toEqual(['45', '40', '5', '1']);
+  expect([count('all'), count('windows'), count('android'), count('web')]).toEqual(['51', '45', '5', '2']);
 });
 
-test('프로필 배지는 직접 만듦과 수정판 6개에만 붙는다', () => {
-  expect(readDist('index.html').querySelectorAll('[data-item] .owner-badge')).toHaveLength(6);
+test('프로필 배지는 직접 만듦과 수정판 12개에만 붙는다', () => {
+  expect(readDist('index.html').querySelectorAll('[data-item] .owner-badge')).toHaveLength(12);
 });
 
 test('카테고리 줄은 처음에 숨겨져 있고 전체와 카테고리 버튼을 정해진 순서로 가진다', () => {
@@ -66,8 +66,18 @@ test('카테고리 줄은 처음에 숨겨져 있고 전체와 카테고리 버�
   expect(row?.hasAttribute('hidden')).toBe(true);
   const keys = row!.querySelectorAll('button.cat[data-category]').map((b) => b.getAttribute('data-category'));
   expect(keys[0]).toBe('all');
-  expect(keys.slice(1, 5)).toEqual(['cpu-ram', 'gpu', 'storage', 'files']);
+  expect(keys[1]).toBe('owned');
+  expect(keys.slice(2, 6)).toEqual(['cpu-ram', 'gpu', 'storage', 'files']);
+  expect(row!.querySelector('button.cat[data-category="owned"]')?.text).toContain('owned');
   expect(row!.querySelector('button.cat[data-category="files"]')?.text).toContain('파일 관리');
+});
+
+test('owned 필터에 필요한 출처를 카드에 전달하고 기존 용도별 분류를 유지한다', () => {
+  const cards = readDist('index.html').querySelectorAll('[data-item]');
+  expect(cards.filter((c) => c.getAttribute('data-source') === 'mine')).toHaveLength(7);
+  expect(cards.filter((c) => c.getAttribute('data-source') === 'modified')).toHaveLength(5);
+  expect(cards.filter((c) => c.getAttribute('data-source') === 'external')).toHaveLength(39);
+  expect(cards.find((c) => c.getAttribute('data-title') === 'pc_optimizer')?.getAttribute('data-category')).toBe('system');
 });
 
 test('카드마다 카테고리 값과 카테고리 칩이 있다', () => {
@@ -101,9 +111,9 @@ test('Release가 있는 내 저장소는 받기 버튼이 releases/latest로 간
   expect(a?.getAttribute('href')).toBe('https://github.com/ForUltraplayer/pc_optimizer/releases/latest');
 });
 test('Release가 없으면 받기 버튼 없이 저장소 링크만 있다', () => {
-  const root = readDist('items/spotify-pc/index.html');
+  const root = readDist('items/galaxy-book-enabler/index.html');
   expect(root.querySelector('a[data-action="download"]')).toBeNull();
-  expect(root.querySelector('a[data-action="repo"]')?.getAttribute('href')).toBe('https://github.com/ForUltraplayer/SPOTIFY_PC');
+  expect(root.querySelector('a[data-action="repo"]')?.getAttribute('href')).toBe('https://github.com/ForUltraplayer/GalaxyBookEnabler');
 });
 test('사이트만 있는 외부 항목은 사이트 버튼만 있다', () => {
   const root = readDist('items/vencord/index.html');

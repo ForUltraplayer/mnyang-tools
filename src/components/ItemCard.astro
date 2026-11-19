@@ -18,6 +18,7 @@ const { slug, data } = Astro.props;
   href={withBase(`items/${slug}/`)}
   data-devices={data.devices.join(' ')}
   data-category={data.category}
+  data-source={data.source}
   data-title={data.title}
   data-summary={data.summary}
 >
