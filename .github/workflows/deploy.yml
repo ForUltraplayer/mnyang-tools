@@ -1,12 +1,16 @@
 # @file: .github/workflows/deploy.yml
 # @author: ForUltraplayer
-# @brief: main 푸시 시 단위 테스트 후 Astro 사이트를 GitHub Pages에 배포
+# @brief: main 푸시·매일 정기 실행 시 단위 테스트 후 Astro 사이트를 GitHub Pages에 배포
 
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  # Release 정보는 빌드 때만 조회하므로, 다른 저장소의 새 Release를 반영하려고 매일 다시 빌드한다.
+  # 21:17 UTC = 06:17 KST. 정각은 Actions 대기열이 붐벼 지연·누락이 잦아 피한다.
+  schedule:
+    - cron: '17 21 * * *'
   workflow_dispatch:
 
 permissions:
