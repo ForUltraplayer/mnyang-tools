@@ -15,7 +15,7 @@ X(Twitter) 게시물의 원본 이미지와 최고 비트레이트 MP4 동영상
 
 ## 설치 방법
 
-1. 저장소의 소스 ZIP을 내려받고 압축을 풉니다.
+1. [최신 Release](https://github.com/ForUltraplayer/x-media-downloader/releases/latest)에서 `x-media-downloader-v버전.zip` 파일을 내려받고 압축을 풉니다.
 2. Chrome의 `chrome://extensions` 또는 Edge의 `edge://extensions`에서 개발자 모드를 켭니다.
 3. 압축 해제된 확장 프로그램을 로드하는 메뉴에서 `manifest.json`이 있는 폴더를 선택합니다.
 4. 확장 프로그램 팝업에서 폴더와 버튼 동작을 설정한 뒤 X 게시물의 다운로드 버튼을 사용합니다.
